@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITARI CRAFT | Artisanal Ecoprint & Sustainable Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --leaf-green: #4A5D4E;
+            --earth-brown: #8B735B;
+            --linen-beige: #F5F2ED;
+            --off-white: #FAF9F6;
+            --charcoal: #2D2D2D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+            color: var(--charcoal);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-leaf { background-color: var(--leaf-green); }
+        .text-leaf { color: var(--leaf-green); }
+        .bg-beige { background-color: var(--linen-beige); }
+        .border-beige { border-color: var(--earth-brown); }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ytimg.com/vi/iWaxsUVOM8s/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCP7Z0dwm57hdyzmyQ2mq01Dh0U9w');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* WhatsApp Floating Button - Icon Only */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+            opacity: 1 !important;
+        }
+
+        /* Smoother Nav Transitions */
+        #navbar, #nav-logo, #nav-links a, #nav-cta, #mobile-menu-btn {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- WhatsApp Floating Button (Logo Only) -->
+    <a href="https://wa.me/6287821458055" target="_blank" class="whatsapp-float bg-green-600 hover:bg-green-700 text-white rounded-full shadow-2xl transition-all hover:scale-110" title="Tanya via WhatsApp">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 px-6 py-6" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="serif text-2xl font-bold tracking-tight text-white" id="nav-logo">ITARI CRAFT</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 items-center text-sm font-medium tracking-wide text-white uppercase" id="nav-links">
+                <a href="#about" class="hover:opacity-70">Tentang</a>
+                <a href="#collection" class="hover:opacity-70">Koleksi</a>
+                <a href="#workshops" class="hover:opacity-70">Workshop</a>
+                <a href="#contact" class="hover:opacity-70">Kontak</a>
+                <!-- Button now defaults to bg-leaf -->
+                <a href="https://wa.me/6287821458055" target="_blank" id="nav-cta" class="bg-leaf text-white px-6 py-2.5 rounded-full hover:opacity-90 shadow-lg transition-all">Pesan Sekarang</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center px-6 hero-gradient">
+        <div class="max-w-3xl fade-in">
+            <span class="text-white/90 uppercase tracking-[0.3em] text-xs mb-4 block">Seni Ecoprint Autentik</span>
+            <h1 class="text-5xl md:text-7xl text-white font-bold mb-6 leading-tight">Natural Craft, Printed by Nature</h1>
+            <p class="text-lg text-white/80 mb-10 font-light leading-relaxed max-w-2xl mx-auto">
+                Membawa keajaiban alam ke dalam serat kain. Setiap pola adalah jejak unik dari dedaunan dan bunga asli, diciptakan dengan tangan untuk gaya hidup berkelanjutan.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#collection" class="bg-white text-charcoal px-8 py-4 rounded-full font-medium hover:bg-beige transition-all shadow-lg">Lihat Koleksi</a>
+                <a href="https://wa.me/6287821458055" target="_blank" class="border border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-all backdrop-blur-sm">Konsultasi Produk</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/50">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://scontent.fcgk12-2.fna.fbcdn.net/v/t39.30808-6/473094272_1983873655419341_2002000125253703107_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=3a1ebe&_nc_eui2=AeELEbPJQg9O87mABnjE1nuaREAqXh1r6jdEQCpeHWvqN5DYUvRqv3y2ll5igTWiLHHjNFDtgx_wnxPcAmx1iMM0&_nc_ohc=bSjMwMTyL5YQ7kNvwEnoInq&_nc_oc=AdlZiFrvPQE7sEUyvX2YWsnj_mBQCLEoCbFmVXb4ui7iBD0dtdqbJKyp3GcfFW05jyY&_nc_zt=23&_nc_ht=scontent.fcgk12-2.fna&_nc_gid=mpGlozTtjA0HUNURsZaLKg&oh=00_AfvKj6YXE6FIGEPMV-mKIP6fgCwaY7sJYKCzCBtc6sgpFg&oe=6989D1B5" alt="Proses Ecoprint" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-8 -right-8 bg-leaf p-8 rounded-2xl hidden lg:block max-w-[280px]">
+                    <p class="text-white text-sm italic leading-relaxed">
+                        "Ecoprint bukan sekadar teknik, tapi cara kami menghargai setiap helai daun yang jatuh."
+                    </p>
+                </div>
+            </div>
+            <div>
+                <span class="text-leaf font-semibold uppercase tracking-widest text-sm mb-4 block">Cerita Kami</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">Buatan Tangan dari Bekasi untuk Dunia</h2>
+                <div class="space-y-6 text-charcoal/70 leading-relaxed text-lg">
+                    <p>
+                        Berawal dari kecintaan terhadap alam dan kriya, <strong>ITARI CRAFT</strong> hadir sebagai oase bagi pecinta fashion berkelanjutan. Kami menggunakan teknik <em>Ecoprint</em>—proses mentransfer warna dan bentuk asli dari daun, bunga, dan batang ke media kain atau kulit tanpa zat kimia sintetis yang berbahaya.
+                    </p>
+                    <p>
+                        Setiap produk kami bersifat <strong>eksklusif</strong>. Karena alam tidak pernah mengulangi pola yang persis sama, tas atau pakaian yang Anda miliki adalah satu-satunya di dunia.
+                    </p>
+                </div>
+                <div class="mt-10 grid grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-3xl font-bold text-leaf serif mb-1">100%</h4>
+                        <p class="text-sm text-charcoal/60 uppercase">Handmade & Alami</p>
+                    </div>
+                    <div>
+                        <h4 class="text-3xl font-bold text-leaf serif mb-1">5.0</h4>
+                        <p class="text-sm text-charcoal/60 uppercase">Rating Pelanggan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="py-24 bg-beige/50 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Koleksi Terpilih</h2>
+                <p class="text-charcoal/60 max-w-xl mx-auto">Keindahan alam yang tertuang dalam fungsionalitas produk harian berkualitas premium.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Product 1: Bags -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden">
+                    <div class="aspect-square">
+                        <img src="https://scontent.fcgk12-2.fna.fbcdn.net/v/t39.30808-6/472918801_1981341745672532_2614624310763764423_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=3a1ebe&_nc_eui2=AeF5G4sSTCMGCUXZhN_LAiaUXaUc895pIa5dpRzz3mkhrnI_S60nOE9fyMl9g56eHJzPrUFvFrcm0AO-4VSzCI15&_nc_ohc=-6vmkCl4zZoQ7kNvwGjWuDn&_nc_oc=AdkVADsojB-HBi4pmfVfonod7E4R6j63LvuLf7Wp52Sm9Lm1Tr6nKVFWoPgRlCUqG88&_nc_zt=23&_nc_ht=scontent.fcgk12-2.fna&_nc_gid=3H2xEqU4ErhxU_1F42dErQ&oh=00_AftwM3JMLSyrBxAtC1gOgpAVILpvfwM0_XU8kqTW-RL3yg&oe=6989E0AA" alt="Ecoprint Bag" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Tas Ecoprint Premium</h3>
+                        <p class="text-charcoal/60 mb-6 text-sm">Terbuat dari bahan alami pilihan dengan desain yang modern dan kuat.</p>
+                        <a href="https://wa.me/6287821458055?text=Halo%20Itari%20Craft,%20saya%20tertarik%20dengan%20koleksi%20Tas." target="_blank" class="inline-flex items-center gap-2 text-leaf font-semibold border-b-2 border-transparent hover:border-leaf transition-all pb-1 uppercase text-xs tracking-widest">
+                            Tanya Detail Produk <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2: Clothing -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden">
+                    <div class="aspect-square">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800" alt="Ecoprint Clothing" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Busana & Tekstil</h3>
+                        <p class="text-charcoal/60 mb-6 text-sm">Nyaman di kulit, ramah lingkungan. Tersedia dalam berbagai siluet fashion.</p>
+                        <a href="https://wa.me/6287821458055?text=Halo%20Itari%20Craft,%20saya%20tertarik%20dengan%20koleksi%20Pakaian." target="_blank" class="inline-flex items-center gap-2 text-leaf font-semibold border-b-2 border-transparent hover:border-leaf transition-all pb-1 uppercase text-xs tracking-widest">
+                            Tanya Detail Produk <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3: Shoes -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden">
+                    <div class="aspect-square">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&q=80&w=800" alt="Ecoprint Shoes" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Sepatu Kriya</h3>
+                        <p class="text-charcoal/60 mb-6 text-sm">Langkah unik dengan sentuhan alam. Memadukan kenyamanan dan seni.</p>
+                        <a href="https://wa.me/6287821458055?text=Halo%20Itari%20Craft,%20saya%20tertarik%20dengan%20koleksi%20Sepatu." target="_blank" class="inline-flex items-center gap-2 text-leaf font-semibold border-b-2 border-transparent hover:border-leaf transition-all pb-1 uppercase text-xs tracking-widest">
+                            Tanya Detail Produk <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 px-6 bg-leaf text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="leaf"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 serif">100% Alami</h4>
+                    <p class="text-white/70 text-sm">Menggunakan pewarna dari tumbuhan tanpa limbah kimia berbahaya.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="fingerprint"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 serif">Motif Unik</h4>
+                    <p class="text-white/70 text-sm">Setiap produk memiliki pola yang berbeda, tidak ada duplikasi massal.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="gem"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 serif">Kualitas Premium</h4>
+                    <p class="text-white/70 text-sm">Detail pengerjaan yang teliti memastikan produk awet dan berkelas.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 serif">Terpercaya</h4>
+                    <p class="text-white/70 text-sm">Rating bintang 5 di Google Maps membuktikan kepuasan pelanggan kami.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Section -->
+    <section id="workshops" class="py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto bg-beige rounded-[3rem] p-10 md:p-20 relative">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Ecoprint Workshop</h2>
+                    <p class="text-lg text-charcoal/70 mb-8 leading-relaxed">
+                        Ingin belajar membuat karya seni Anda sendiri? Kami mengadakan workshop berkala untuk pemula hingga tingkat lanjut. Pelajari teknik dasar <em>mordanting</em> hingga proses pengukusan kain.
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center gap-3 font-medium">
+                            <i data-lucide="check" class="text-leaf w-5 h-5"></i> Bahan & Alat Disediakan
+                        </li>
+                        <li class="flex items-center gap-3 font-medium">
+                            <i data-lucide="check" class="text-leaf w-5 h-5"></i> Dibimbing Mentor Berpengalaman
+                        </li>
+                        <li class="flex items-center gap-3 font-medium">
+                            <i data-lucide="check" class="text-leaf w-5 h-5"></i> Bawa Pulang Karya Anda
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6287821458055?text=Halo%20Itari%20Craft,%20saya%20ingin%20tanya%20jadwal%20Workshop." target="_blank" class="bg-leaf text-white px-8 py-4 rounded-full font-medium hover:opacity-90 transition-all inline-block shadow-lg">Tanya Jadwal Workshop</a>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&q=80&w=600" alt="Workshop 1" class="rounded-2xl h-64 object-cover w-full">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=600" alt="Workshop 2" class="rounded-2xl h-64 object-cover w-full mt-12">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="flex justify-center gap-1 text-yellow-500 mb-4">
+                    <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                    <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                    <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                    <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                    <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                </div>
+                <h2 class="text-4xl font-bold mb-2">Apa Kata Mereka</h2>
+                <p class="text-charcoal/50">Dipercayai oleh pelanggan dari berbagai daerah.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-off-white p-8 rounded-2xl border border-beige/30 italic">
+                    <p class="text-lg text-charcoal/80 mb-6">"Kualitas Ecoprintnya sangat baik. Produknya ada tas, sepatu, pakaian. Ada workshop Ecoprint juga."</p>
+                    <div class="flex items-center gap-4 not-italic">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">DR</div>
+                        <div>
+                            <h5 class="font-bold">Dhita Rosalia</h5>
+                            <p class="text-xs text-charcoal/50 uppercase tracking-widest">Local Guide</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-off-white p-8 rounded-2xl border border-beige/30 italic">
+                    <p class="text-lg text-charcoal/80 mb-6">"Bahan tas yang alami berkualitas top dengan desain yang menarik. Sangat direkomendasikan."</p>
+                    <div class="flex items-center gap-4 not-italic">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">DH</div>
+                        <div>
+                            <h5 class="font-bold">Dicky Muhammad Herlambang</h5>
+                            <p class="text-xs text-charcoal/50 uppercase tracking-widest">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="py-24 px-6 bg-beige/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">Kunjungi Studio Kami</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-leaf"><i data-lucide="map-pin"></i></div>
+                            <div>
+                                <h5 class="font-bold mb-1 uppercase text-xs tracking-widest text-charcoal/60">Alamat</h5>
+                                <p class="text-charcoal/80">
+                                    Jl. Bojong Permai VI No.4, RT.002/RW.015,<br>
+                                    Bojong Rawalumbu, Kec. Rawalumbu,<br>
+                                    Kota Bekasi, Jawa Barat 17116
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-leaf"><i data-lucide="clock"></i></div>
+                            <div>
+                                <h5 class="font-bold mb-1 uppercase text-xs tracking-widest text-charcoal/60">Jam Buka</h5>
+                                <p class="text-charcoal/80">Setiap Hari: 08:00 - 17:00 WIB</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-leaf"><i data-lucide="phone"></i></div>
+                            <div>
+                                <h5 class="font-bold mb-1 uppercase text-xs tracking-widest text-charcoal/60">Telepon / WhatsApp</h5>
+                                <p class="text-charcoal/80">0878-2145-8055</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-leaf"><i data-lucide="instagram"></i></div>
+                            <div>
+                                <h5 class="font-bold mb-1 uppercase text-xs tracking-widest text-charcoal/60">Instagram</h5>
+                                <p class="text-charcoal/80">@itaricraft</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex gap-4">
+                        <a href="https://wa.me/6287821458055" class="bg-leaf text-white px-8 py-4 rounded-full font-medium shadow-xl hover:opacity-90 transition-all">Hubungi Sekarang</a>
+                    </div>
+                </div>
+                
+                <div class="h-[450px] rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.981442118241!2d106.9922881!3d-6.266184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698e604f378037%3A0xc3f58a9e7019685e!2sJl.%20Bojong%20Permai%20VI%20No.4%2C%20Bojong%20Rawalumbu%2C%20Kec.%20Rawalumbu%2C%20Kota%20Bks%2C%20Jawa%20Barat%2017116!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - bg-leaf (Green) -->
+    <footer class="bg-leaf text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="text-center md:text-left">
+                <h3 class="serif text-3xl font-bold mb-4">ITARI CRAFT</h3>
+                <p class="text-white/70 max-w-sm">Membawa keindahan alam yang berkelanjutan ke dalam keseharian Anda melalui kriya ecoprint yang autentik.</p>
+            </div>
+            
+            <div class="flex gap-12 text-sm uppercase tracking-widest font-medium">
+                <div class="flex flex-col gap-4">
+                    <a href="#" class="hover:opacity-60 transition-opacity">Home</a>
+                    <a href="#about" class="hover:opacity-60 transition-opacity">About</a>
+                    <a href="#collection" class="hover:opacity-60 transition-opacity">Collection</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a href="#workshops" class="hover:opacity-60 transition-opacity">Workshops</a>
+                    <a href="#contact" class="hover:opacity-60 transition-opacity">Contact</a>
+                    <a href="https://instagram.com" target="_blank" class="hover:opacity-60 transition-opacity">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-white/30">
+            <p>&copy; 2024 ITARI CRAFT. All Rights Reserved.</p>
+            <p>Sustainable Fashion | Bekasi, Indonesia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Safer initialization for Lucide
+        function initIcons() {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        window.addEventListener('load', initIcons);
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('nav-logo');
+        const navLinks = document.getElementById('nav-links');
+        const navCTA = document.getElementById('nav-cta');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'py-4');
+                navbar.classList.remove('py-6');
+                navLogo.classList.remove('text-white');
+                navLogo.classList.add('text-leaf');
+                navLinks.classList.remove('text-white');
+                navLinks.classList.add('text-charcoal');
+                // Keeps the button green but adds shadow for contrast against white nav
+                navCTA.classList.add('shadow-md');
+                mobileMenuBtn.classList.remove('text-white');
+                mobileMenuBtn.classList.add('text-charcoal');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-4');
+                navbar.classList.add('py-6');
+                navLogo.classList.add('text-white');
+                navLogo.classList.remove('text-leaf');
+                navLinks.classList.add('text-white');
+                navLinks.classList.remove('text-charcoal');
+                // Removes shadow when at the top
+                navCTA.classList.remove('shadow-md');
+                mobileMenuBtn.classList.add('text-white');
+                mobileMenuBtn.classList.remove('text-charcoal');
+            }
+        });
+
+        // Mobile Menu Toggle logic
+        mobileMenuBtn.addEventListener('click', () => {
+            alert("Menu seluler akan segera hadir! Gunakan scroll untuk navigasi.");
+        });
+
+        // Add reveal animation on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = "0";
+            observer.observe(section);
+        });
+        
+        setTimeout(() => {
+            document.querySelectorAll('section').forEach(section => {
+                section.style.transition = "opacity 0.8s ease-out";
+                section.style.opacity = "1";
+            });
+        }, 100);
+    </script>
+</body>
+</html>
